@@ -131,3 +131,9 @@ body{background:linear-gradient(180deg,#fff9f5 0,#fff9f5 45%,#fff4f4 75%,#fff9f5
 }
 @media(max-width:350px){.hero{padding:17px}.hero h1{font-size:38px}.heroart{min-height:310px}}
 @media(prefers-reduced-motion:reduce){.guidecard:hover,.btn:hover{transform:none}}
+
+/* Mobile controls: accessible touch size without changing the editorial layout. */
+@media(max-width:700px){
+ .menu,.vi-consent-actions button{min-height:44px;min-width:44px}
+ .menu{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px}
+}
