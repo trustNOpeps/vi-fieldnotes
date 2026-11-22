@@ -1,4 +1,5 @@
 """Standard-library static site QA for GitHub Pages. Run: python3 tests/check_site.py."""
+from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -77,7 +78,15 @@ for page in pages:
         check(f"{rel}: invalid canonical", len(p.canonical) == 1 and p.canonical[0] in paths)
     if re.match(r"^guides/[^/]+/index.html$", rel):
         check(f"{rel}: sources missing", "Primary sources" in s and ('rockstargames.com' in s or 'playstation.com' in s))
-        check(f"{rel}: review date missing", "14 Nov 2026" in s)
+        # Keep the real editorial review date, rather than requiring a stale hard-coded date.
+        reviewed = re.search(r"Last reviewed:\\s*(\\d{1,2} [A-Z][a-z]{2} \\d{4})", s)
+        review_ok = False
+        if reviewed:
+            try:
+                review_ok = datetime.strptime(reviewed.group(1), "%d %b %Y").date() <= date.today()
+            except ValueError:
+                pass
+        check(f"{rel}: review date missing or invalid", review_ok)
     if rel == "faq/index.html":
         check("faq: missing accessible empty state", 'id="faq-empty"' in s and 'id="faq-results"' in s)
     for anchor in re.finditer(r'<a\b[^>]*\btarget="_blank"[^>]*>', s):
