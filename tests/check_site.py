@@ -79,7 +79,7 @@ for page in pages:
     if re.match(r"^guides/[^/]+/index.html$", rel):
         check(f"{rel}: sources missing", "Primary sources" in s and ('rockstargames.com' in s or 'playstation.com' in s))
         # Keep the real editorial review date, rather than requiring a stale hard-coded date.
-        reviewed = re.search(r"Last reviewed:\\s*(\\d{1,2} [A-Z][a-z]{2} \\d{4})", s)
+        reviewed = re.search(r"Last reviewed:\s*(\d{1,2} [A-Z][a-z]{2} \d{4})", s)
         review_ok = False
         if reviewed:
             try:
